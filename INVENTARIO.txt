@@ -1,0 +1,2 @@
+Proyecto TiendaOnlineAPI. Código fuente, colección Postman, script SQL y README.
+Las migraciones EF Core se generan localmente con los comandos del README porque este entorno no tiene instalado el SDK de .NET.

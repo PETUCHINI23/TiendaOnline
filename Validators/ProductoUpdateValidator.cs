@@ -1,0 +1,3 @@
+using FluentValidation; using TiendaOnlineAPI.DTOs;
+namespace TiendaOnlineAPI.Validators;
+public class ProductoUpdateValidator:AbstractValidator<ProductoUpdateDto>{public ProductoUpdateValidator(){RuleFor(x=>x.CategoriaId).GreaterThan(0).WithMessage("Categoría inválida.");RuleFor(x=>x.Nombre).NotEmpty().MaximumLength(120).WithMessage("El nombre es obligatorio.");RuleFor(x=>x.Precio).GreaterThan(0).WithMessage("El precio debe ser mayor que cero.");RuleFor(x=>x.Stock).GreaterThanOrEqualTo(0).WithMessage("El stock no puede ser negativo.");}}

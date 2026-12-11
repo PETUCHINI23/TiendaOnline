@@ -1,0 +1,3 @@
+using FluentValidation; using TiendaOnlineAPI.DTOs;
+namespace TiendaOnlineAPI.Validators;
+public class PedidoCreateValidator:AbstractValidator<PedidoCreateDto>{public PedidoCreateValidator(){RuleFor(x=>x.UsuarioId).GreaterThan(0).WithMessage("El usuario es obligatorio.");RuleFor(x=>x.Estado).NotEmpty().MaximumLength(30).WithMessage("El estado es obligatorio.");RuleFor(x=>x.Total).GreaterThanOrEqualTo(0).WithMessage("El total no puede ser negativo.");}}

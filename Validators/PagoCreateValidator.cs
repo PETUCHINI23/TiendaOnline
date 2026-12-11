@@ -1,0 +1,3 @@
+using FluentValidation; using TiendaOnlineAPI.DTOs;
+namespace TiendaOnlineAPI.Validators;
+public class PagoCreateValidator:AbstractValidator<PagoCreateDto>{public PagoCreateValidator(){RuleFor(x=>x.PedidoId).GreaterThan(0);RuleFor(x=>x.Metodo).NotEmpty().MaximumLength(40).WithMessage("El método de pago es obligatorio.");RuleFor(x=>x.Monto).GreaterThan(0).WithMessage("El monto debe ser mayor que cero.");RuleFor(x=>x.Estado).NotEmpty().MaximumLength(30);}}

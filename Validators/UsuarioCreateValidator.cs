@@ -1,0 +1,3 @@
+using FluentValidation; using TiendaOnlineAPI.DTOs;
+namespace TiendaOnlineAPI.Validators;
+public class UsuarioCreateValidator:AbstractValidator<UsuarioCreateDto>{public UsuarioCreateValidator(){RuleFor(x=>x.Nombre).NotEmpty().MaximumLength(100).WithMessage("El nombre es obligatorio y debe tener máximo 100 caracteres.");RuleFor(x=>x.Email).NotEmpty().EmailAddress().MaximumLength(150).WithMessage("Ingresa un correo válido.");RuleFor(x=>x.Password).NotEmpty().MinimumLength(8).WithMessage("La contraseña debe tener al menos 8 caracteres.");}}

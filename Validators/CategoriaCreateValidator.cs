@@ -1,0 +1,3 @@
+using FluentValidation; using TiendaOnlineAPI.DTOs;
+namespace TiendaOnlineAPI.Validators;
+public class CategoriaCreateValidator:AbstractValidator<CategoriaCreateDto>{public CategoriaCreateValidator(){RuleFor(x=>x.Nombre).NotEmpty().MaximumLength(80).WithMessage("El nombre es obligatorio (máximo 80 caracteres).");RuleFor(x=>x.Descripcion).MaximumLength(250).WithMessage("La descripción no puede superar 250 caracteres.");}}
